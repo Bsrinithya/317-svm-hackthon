@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage:": "https://Bsrinithya.github.io/317-smv/",
+  "homepage:": "https://Bsrinithya.github.io/317-svm-hackthon/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

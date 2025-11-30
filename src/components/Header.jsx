@@ -5,7 +5,7 @@ function Header({ currentUser, setPage, handleLogout, cartCount, search, setSear
   return (
     <header className="header">
       <h1 className="logo" onClick={() => setPage("dashboard")}>
-        🧵 Handloom Haven
+        🧵 HANDLOOM HUB
       </h1>
 
       {currentUser && (

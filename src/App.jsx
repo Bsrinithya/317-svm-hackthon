@@ -5,7 +5,7 @@ import ProductCard from "./components/ProductCard";
 import Cart from "./components/Cart";
 import Feedback from "./components/Feedback";
 import Address from "./components/Address";
-import CameraCapture from "./components/CameraCapture"; // FIXED IMPORT
+import CameraCapture from "./components/CameraCapture";
 
 import "./App.css";
 
@@ -16,13 +16,16 @@ function App() {
   const [cart, setCart] = useState([]);
   const [search, setSearch] = useState("");
 
+  // ⭐ NEW: Store selected product
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
   const products = [
-    { id: 1, name: "Maheshwari Silk Saree", price: 1200, img: "cotton.png" },
-    { id: 2, name: "Banarasi Cotton Saree", price: 950, img: "Ikat dress.png" },
-    { id: 3, name: "Unique handloom stiched shirt", price: 2200, img: "Shirt.png" },
-    { id: 4, name: "Handwoven Dhoti", price: 850, img: "Threads.png" },
-    { id: 5, name: "Ikat Dress Material", price: 1500, img: "Threads.png" },
-    { id: 6, name: "Kalamkari Cotton Fabric", price: 700, img: "Ikat dress.png" },
+    { id: 1, name: "Maheshwari Silk Saree", price: 1200, img: "cotton.png", rating: 4.5, type: "Silk Saree" },
+    { id: 2, name: "Banarasi Cotton Saree", price: 950, img: "Ikat dress.png", rating: 4.2, type: "Cotton Saree" },
+    { id: 3, name: "Unique handloom stiched shirt", price: 2200, img: "Shirt.png", rating: 4.7, type: "Handloom Shirt" },
+    { id: 4, name: "Handwoven Dhoti", price: 850, img: "Threads.png", rating: 4.1, type: "Dhoti" },
+    { id: 5, name: "Ikat Dress Material", price: 1500, img: "Threads.png", rating: 4.3, type: "Dress Material" },
+    { id: 6, name: "Kalamkari Cotton Fabric", price: 700, img: "Ikat dress.png", rating: 4.0, type: "Cotton Fabric" },
   ];
 
   const handleSignup = (email, password) => {
@@ -109,22 +112,57 @@ function App() {
         setSearch={setSearch}
       />
 
+      {/* ⭐ DASHBOARD PAGE */}
       {page === "dashboard" && (
         <>
           <Dashboard currentUser={currentUser} />
           <div className="product-grid">
             {filteredProducts.map((p) => (
-              <ProductCard key={p.id} product={p} addToCart={addToCart} />
+              <ProductCard
+                key={p.id}
+                product={p}
+                addToCart={addToCart}
+                onOpenDetails={() => {
+                  setSelectedProduct(p);
+                  setPage("details");
+                }}
+              />
             ))}
           </div>
           <Cart cart={cart} removeFromCart={removeFromCart} />
         </>
       )}
 
+      {/* ⭐ NEW PRODUCT DETAILS PAGE */}
+      {page === "details" && selectedProduct && (
+        <div className="details-page" style={{ padding: "30px", textAlign: "center" }}>
+          <img
+            src={selectedProduct.img}
+            alt={selectedProduct.name}
+            style={{ width: "300px", borderRadius: "10px" }}
+          />
+          <h1>{selectedProduct.name}</h1>
+          <p><b>Type:</b> {selectedProduct.type}</p>
+          <p><b>Rating:</b> ⭐ {selectedProduct.rating}</p>
+          <p><b>Price:</b> ₹{selectedProduct.price}</p>
+
+          <button
+            style={{ marginTop: "10px" }}
+            onClick={() => addToCart(selectedProduct)}
+          >
+            Add to Cart
+          </button>
+
+          <br /><br />
+
+          <button onClick={() => setPage("dashboard")}>
+            ← Back to Products
+          </button>
+        </div>
+      )}
+
       {page === "feedback" && <Feedback />}
       {page === "address" && <Address />}
-
-      {/* FIXED CAMERA PAGE */}
       {page === "camera" && <CameraCapture />}
     </div>
   );
